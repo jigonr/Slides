@@ -2334,14 +2334,14 @@ José Ignacio González-Rojas
 <h4 id="why-these-weights">Why these weights?</h4>
 <p><span class="math display">\[w_i=\frac{(x_i-\bar{x})^2}{\sum_{j=1}^{n}(x_j-\bar{x})^2}\]</span></p>
 <ul>
-<li>Farther from <span class="math inline">\(\bar{x}\)</span> means more weight. The weights sum to one: <span class="math inline">\(\sum_{i=1}^{n}w_i=1\)</span>.</li>
+<li>Weights sum to one: <span class="math inline">\(\sum_{i=1}^{n}w_i=1\)</span>.</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <h4 id="what-are-we-averaging">What are we averaging?</h4>
 <ul>
-<li><span class="math inline">\(\sigma_i^2=\operatorname{var}(e_i\mid\mathbf{x})\)</span> is the error variance for observation <span class="math inline">\(i\)</span>.</li>
-<li>If all <span class="math inline">\(\sigma_i^2=\sigma^2\)</span>, the weighted average is <span class="math inline">\(\sigma^2\)</span>.</li>
-<li>The weights do not change the OLS line.</li>
+<li><span class="math inline">\(\sigma_i^2=\operatorname{var}(e_i\mid\mathbf{x})\)</span>: error variance at <span class="math inline">\(x_i\)</span>.</li>
+<li>If all <span class="math inline">\(\sigma_i^2=\sigma^2\)</span>, the average is <span class="math inline">\(\sigma^2\)</span>.</li>
+<li>These weights do not change the OLS fit.</li>
 </ul>
 </div></div>
 </section>
