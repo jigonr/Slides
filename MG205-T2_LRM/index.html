@@ -1814,8 +1814,8 @@ José Ignacio González-Rojas
 <h4 id="average-the-population-model">1. Average the population model</h4>
 <p><span class="math display">\[\begin{align*}
 \bar y &amp;= \frac1n\sum_{i=1}^{n}(\beta_0+\beta_1x_i+e_i)\\
-&amp;=\frac{n\beta_0}{n}+\frac{\beta_1}{n}\sum_{i=1}^{n}x_i
-  +\frac1n\sum_{i=1}^{n}e_i\\
+&amp;=\frac{n\beta_0}{n}+\frac{\beta_1}{n}\sum_{i=1}^{n}x_i\\
+&amp;\quad+\frac1n\sum_{i=1}^{n}e_i\\
 &amp;=\beta_0+\beta_1\bar x+\bar e.
 \end{align*}\]</span></p>
 </div><div class="column" style="width:48%;">
@@ -1830,7 +1830,7 @@ José Ignacio González-Rojas
 </section>
 <section id="the-unbiasedness-proof" class="slide level2">
 <h2>The Intercept Error Has Mean Zero</h2>
-<h3 id="now-take-expectations-holding-mathbfxx_1ldotsx_n-fixed">Now take expectations, holding <span class="math inline">\(\mathbf{x}=(x_1,\ldots,x_n)\)</span> fixed</h3>
+<h3 id="take-conditional-expectations-given-mathbfxx_1ldotsx_n">Take conditional expectations given <span class="math inline">\(\mathbf{x}=(x_1,\ldots,x_n)\)</span></h3>
 <p><span class="math display">\[\mathbb E[\bar e\mid\mathbf{x}]
 =\mathbb E\!\left[\frac1n\sum_{i=1}^{n}e_i\;\middle|\;\mathbf{x}\right]
 =\frac1n\sum_{i=1}^{n}\overbrace{\mathbb E[e_i\mid\mathbf{x}]}^{0\text{ by AS5}}=0.\]</span></p>
@@ -1840,56 +1840,76 @@ José Ignacio González-Rojas
 &amp;=\mathbb E[\bar e\mid\mathbf{x}]-\bar x\,\mathbb E[\hat\beta_1-\beta_1\mid\mathbf{x}]\\
 &amp;=0-\bar x\cdot0=0.
 \end{align*}\]</span></p>
-<p>The second zero uses <strong>conditional slope unbiasedness</strong>. <a href="#/appendix-ex10-slope-algebra"><span class="button">Why is the slope unbiased?</span></a></p>
+<p>The second zero is <strong>given</strong>: the slope is conditionally unbiased.</p>
+<p><span class="bg"><span class="math inline">\(\mathbb E[\hat\beta_0\mid\mathbf{x}]=\beta_0\)</span>: the intercept is unbiased.</span> <a href="#/appendix-ex10-slope-algebra"><span class="button">Why is the slope unbiased?</span></a></p>
 </section></section>
 <section>
 <section id="exercise-11-deriving-varhatbeta_0" class="title-slide slide level1 section-slide center">
-<h1><strong>Exercise 11:</strong> Deriving var(<span class="math inline">\(\hat{\beta}_0\)</span>)</h1>
+<h1><strong>Exercise 11:</strong> Deriving the Intercept Variance</h1>
 
 </section>
-<section id="sec-variance-link" class="slide level2 smaller">
-<h2>Expand the Intercept Variance</h2>
-<h3 id="start-from-exercise-10-and-hold-the-observed-regressors-mathbfx-fixed">1. Start from Exercise 10 and hold the observed regressors <span class="math inline">\(\mathbf{x}\)</span> fixed</h3>
-<p><span class="math display">\[\hat\beta_0-\beta_0=\bar e-\bar x(\hat\beta_1-\beta_1).\]</span></p>
-<h4 id="apply-the-variance-of-a-difference-rule">2. Apply the variance-of-a-difference rule</h4>
-<p><span class="math display">\[\begin{align*}
-\operatorname{var}(\hat\beta_0\mid\mathbf{x})
-&amp;=\operatorname{var}(\hat\beta_0-\beta_0\mid\mathbf{x})\\
-&amp;=\operatorname{var}\!\left(\bar e-\bar x(\hat\beta_1-\beta_1)\mid\mathbf{x}\right)\\
-&amp;=\operatorname{var}(\bar e\mid\mathbf{x})+\bar x^2\operatorname{var}(\hat\beta_1\mid\mathbf{x})
--2\bar x\,\operatorname{cov}(\bar e,\hat\beta_1\mid\mathbf{x}).
-\end{align*}\]</span></p>
-<p>Fixed numbers do not change variance when subtracted. The multiplier <span class="math inline">\(\bar x\)</span> comes out twice in the variance and once in the covariance.</p>
-<p><strong>3. The covariance is zero under AS2 and AS6.</strong> <a href="#/appendix-ex11-covariance"><span class="button">Why does it vanish?</span></a></p>
-</section>
-<section id="the-intercept-variance-formula" class="slide level2 smaller">
-<h2>Compute the Two Variance Terms</h2>
-<h3 id="start-with-the-mean-error-write-all-the-covariances">4. Start with the mean error: write all the covariances</h3>
+<section id="sec-variance-link" class="slide level2">
+<h2>Start with the Two Variances Given in the Question</h2>
+<h3 id="given-operatornamevarhatbeta_0midmathbfxoperatornamevarbar-emidmathbfxoperatornamevarhatbeta_1bar-xmidmathbfx">Given: <span class="math inline">\(\operatorname{var}(\hat\beta_0\mid\mathbf{x})=\operatorname{var}(\bar e\mid\mathbf{x})+\operatorname{var}(\hat\beta_1\bar x\mid\mathbf{x})\)</span></h3>
+<div class="columns">
+<div class="column" style="width:55%;">
+<h4 id="expand-the-mean-error-variance">Expand the mean-error variance</h4>
 <p><span class="math display">\[\begin{align*}
 \operatorname{var}(\bar e\mid\mathbf{x})
-&amp;=\operatorname{var}\!\left(\frac1n\sum_{i=1}^{n}e_i\;\middle|\;\mathbf{x}\right)
-=\frac1{n^2}\operatorname{var}\!\left(\sum_{i=1}^{n}e_i\;\middle|\;\mathbf{x}\right)\\
-&amp;=\frac1{n^2}\sum_{i=1}^{n}\sum_{j=1}^{n}\operatorname{cov}(e_i,e_j\mid\mathbf{x})\\
+&amp;=\operatorname{var}\!\left(\frac1n\sum_{i=1}^{n}e_i\;\middle|\;\mathbf{x}\right)\\
+&amp;=\frac1{n^2}\operatorname{var}\!\left(\sum_{i=1}^{n}e_i\;\middle|\;\mathbf{x}\right)\\
+&amp;=\frac1{n^2}\sum_{i=1}^{n}\sum_{j=1}^{n}\operatorname{cov}(e_i,e_j\mid\mathbf{x}).
+\end{align*}\]</span></p>
+</div><div class="column" style="width:45%;">
+<h4 id="as2-keeps-only-the-terms-with-ij">AS2 keeps only the terms with <span class="math inline">\(i=j\)</span></h4>
+<p><span class="math display">\[\begin{align*}
+&amp;\operatorname{var}(\bar e\mid\mathbf{x})\\
 &amp;\overset{\mathrm{AS2}}{=}\frac1{n^2}\sum_{i=1}^{n}\overbrace{\operatorname{cov}(e_i,e_i\mid\mathbf{x})}^{\operatorname{var}(e_i\mid\mathbf{x})}\\
 &amp;\overset{\mathrm{AS6}}{=}\frac1{n^2}\sum_{i=1}^{n}\sigma^2=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
 \end{align*}\]</span></p>
-<p><strong>AS2:</strong> different observations are independent. <strong>AS6:</strong> the remaining variances are equal.</p>
-<p><strong>5. Take the fixed multiplier out squared.</strong> <a href="#/appendix-ex11-slope-variance"><span class="button">Derive the slope variance</span></a></p>
-<p><span class="math display">\[\operatorname{var}(\hat\beta_1\bar x\mid\mathbf{x})=\bar x^2\operatorname{var}(\hat\beta_1\mid\mathbf{x})=\frac{\bar x^2\sigma^2}{\sum_{i=1}^{n}(x_i-\bar x)^2}.\]</span></p>
+<p><a href="#/appendix-ex11-covariance"><span class="button">Why can we add the two variances?</span></a></p>
+</div></div>
 </section>
-<section id="add-the-two-terms-and-simplify" class="slide level2 smaller">
-<h2>Add the Two Terms and Simplify</h2>
-<h3 id="put-the-two-terms-over-a-common-denominator">6. Put the two terms over a common denominator</h3>
+<section id="ex11-slope-term" class="slide level2">
+<h2>Compute the Slope Term and Add the Two Variances</h2>
+<h3 id="use-the-known-slope-variance-from-exercise-7">Use the known slope variance from Exercise 7</h3>
+<div class="columns">
+<div class="column" style="width:45%;">
+<h4 id="take-the-fixed-multiplier-out-squared">Take the fixed multiplier out squared</h4>
 <p><span class="math display">\[\begin{align*}
-\operatorname{var}(\hat\beta_0\mid\mathbf{x})
+\operatorname{var}(\hat\beta_1\bar x\mid\mathbf{x})
+&amp;=\bar x^2\operatorname{var}(\hat\beta_1\mid\mathbf{x})\\
+&amp;=\frac{\bar x^2\sigma^2}{\sum_{i=1}^{n}(x_i-\bar x)^2}.
+\end{align*}\]</span> <a href="#/appendix-ex11-slope-variance"><span class="button">Derive the slope variance</span></a></p>
+</div><div class="column" style="width:55%;">
+<h4 id="put-both-terms-over-a-common-denominator">Put both terms over a common denominator</h4>
+<p><span class="math display">\[\begin{align*}
+&amp;\operatorname{var}(\hat\beta_0\mid\mathbf{x})\\
 &amp;=\frac{\sigma^2}{n}+\frac{\bar x^2\sigma^2}{\sum_{i=1}^{n}(x_i-\bar x)^2}\\
-&amp;=\frac{\sigma^2\left[\sum_{i=1}^{n}(x_i-\bar x)^2+n\bar x^2\right]}{n\sum_{i=1}^{n}(x_i-\bar x)^2}\\
-&amp;=\frac{\sigma^2\sum_{i=1}^{n}x_i^2}{n\sum_{i=1}^{n}(x_i-\bar x)^2}.
+&amp;=\frac{\sigma^2\left[\sum_{i=1}^{n}(x_i-\bar x)^2+n\bar x^2\right]}{n\sum_{i=1}^{n}(x_i-\bar x)^2}.
 \end{align*}\]</span></p>
-<h4 id="why-does-the-numerator-simplify">Why does the numerator simplify?</h4>
-<p><span class="math display">\[\sum_{i=1}^{n}(x_i-\bar x)^2
-=\sum_{i=1}^{n}x_i^2-2\bar x\overbrace{\sum_{i=1}^{n}x_i}^{n\bar x}+n\bar x^2
-=\sum_{i=1}^{n}x_i^2-n\bar x^2.\]</span></p>
+</div></div>
+</section>
+<section id="the-intercept-variance-formula" class="slide level2">
+<h2>Simplify the Numerator</h2>
+<h3 id="use-sum_i1nx_inbar-x-to-simplify-the-numerator">Use <span class="math inline">\(\sum_{i=1}^{n}x_i=n\bar x\)</span> to simplify the numerator</h3>
+<div class="columns">
+<div class="column" style="width:53%;">
+<h4 id="simplify-the-numerator">Simplify the numerator</h4>
+<p><span class="math display">\[\begin{align*}
+&amp;\sum_{i=1}^{n}(x_i-\bar x)^2+n\bar x^2\\
+&amp;=\sum_{i=1}^{n}(x_i^2-2\bar x x_i+\bar x^2)+n\bar x^2\\
+&amp;=\sum_{i=1}^{n}x_i^2-2n\bar x^2+2n\bar x^2\\
+&amp;=\sum_{i=1}^{n}x_i^2.
+\end{align*}\]</span></p>
+</div><div class="column" style="width:47%;">
+<h4 id="substitute-into-the-fraction">Substitute into the fraction</h4>
+<p><span class="math display">\[\begin{align*}
+&amp;\operatorname{var}(\hat\beta_0\mid\mathbf{x})\\
+&amp;=\frac{\sigma^2[\sum_{i=1}^{n}(x_i-\bar x)^2+n\bar x^2]}{n\sum_{i=1}^{n}(x_i-\bar x)^2}\\
+&amp;=\boxed{\frac{\sigma^2\sum_{i=1}^{n}x_i^2}{n\sum_{i=1}^{n}(x_i-\bar x)^2}}.
+\end{align*}\]</span></p>
+</div></div>
 </section></section>
 <section>
 <section id="exercise-12-sample-size-and-precision" class="title-slide slide level1 section-slide center">
@@ -2133,77 +2153,86 @@ s_{\hat{y},\hat{\varepsilon}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i-\bar{\h
 </div>
 </div></div>
 </section>
-<section id="appendix-ex10-slope-algebra" class="slide level2 smaller">
-<h2>The Slope Error: Substitute and Simplify</h2>
-<h3 id="start-with-the-ols-slope-and-substitute-the-population-model">Start with the OLS slope and substitute the population model</h3>
+<section id="appendix-ex10-slope-algebra" class="slide level2">
+<h2>Express the Slope Error in Terms of the Errors</h2>
+<h3 id="subtract-the-average-model-from-each-observation">Subtract the average model from each observation</h3>
 <p><span class="math display">\[\begin{align*}
-\hat\beta_1
-&amp;=\frac{\sum_{i=1}^{n}(x_i-\bar x)y_i}{\sum_{i=1}^{n}(x_i-\bar x)^2}\\
-&amp;=\frac{\beta_0\sum_{i=1}^{n}(x_i-\bar x)+\beta_1\sum_{i=1}^{n}(x_i-\bar x)x_i+\sum_{i=1}^{n}(x_i-\bar x)e_i}{\sum_{i=1}^{n}(x_i-\bar x)^2}.
+y_i-\bar y&amp;=\beta_1(x_i-\bar x)+(e_i-\bar e),\\
+\hat\beta_1&amp;=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{\sum_{i=1}^{n}(x_i-\bar x)^2}\\
+&amp;=\beta_1+\frac{\sum_{i=1}^{n}(x_i-\bar x)e_i-\bar e\overbrace{\sum_{i=1}^{n}(x_i-\bar x)}^{0}}{\sum_{i=1}^{n}(x_i-\bar x)^2}.
 \end{align*}\]</span></p>
-<p>To simplify the second sum, write <span class="math inline">\(x_i=(x_i-\bar x)+\bar x\)</span>.</p>
-<p><span class="math display">\[\begin{align*}
-\sum_{i=1}^{n}(x_i-\bar x)&amp;=\sum_{i=1}^{n}x_i-n\bar x=n\bar x-n\bar x=0,\\
-\sum_{i=1}^{n}(x_i-\bar x)x_i&amp;=\sum_{i=1}^{n}(x_i-\bar x)^2+\bar x\overbrace{\sum_{i=1}^{n}(x_i-\bar x)}^{0}.
-\end{align*}\]</span></p>
-<p><a href="#/appendix-ex10-slope-expectation"><span class="button">Take expectations</span></a> <a href="#/the-unbiasedness-proof"><span class="button">Back to Exercise 10</span></a></p>
+<p><a href="#/the-unbiasedness-proof"><span class="button">Back to Exercise 10</span></a></p>
 </section>
 <section id="appendix-ex10-slope-expectation" class="slide level2">
 <h2>The Slope Error Has Mean Zero</h2>
 <h3 id="the-zero-conditional-mean-of-the-errors-does-the-work">The zero conditional mean of the errors does the work</h3>
 <p>Cancel the common sum in the <span class="math inline">\(\beta_1\)</span> term, then subtract <span class="math inline">\(\beta_1\)</span>:</p>
 <p><span class="math display">\[\hat\beta_1-\beta_1=\frac{\sum_{i=1}^{n}(x_i-\bar x)e_i}{\sum_{i=1}^{n}(x_i-\bar x)^2}.\]</span></p>
-<p>Hold <span class="math inline">\(\mathbf{x}\)</span> fixed. Only the errors vary inside the sum:</p>
+<p>Take conditional expectations and apply AS5:</p>
 <p><span class="math display">\[\mathbb E[\hat\beta_1-\beta_1\mid\mathbf{x}]
 =\frac{\sum_{i=1}^{n}(x_i-\bar x)\mathbb E[e_i\mid\mathbf{x}]}{\sum_{i=1}^{n}(x_i-\bar x)^2}
 \overset{\mathrm{AS5}}{=}0.\]</span></p>
 <p><a href="#/the-unbiasedness-proof"><span class="button">Back to Exercise 10</span></a></p>
 </section>
-<section id="appendix-ex11-covariance" class="slide level2 smaller">
+<section id="appendix-ex11-covariance" class="slide level2">
+<h2>Why Can We Add the Two Variances?</h2>
+<h3 id="apply-the-variance-operator-to-both-sides">Apply the variance operator to both sides</h3>
+<p><span class="math display">\[\hat\beta_0-\beta_0=\bar e-\bar x(\hat\beta_1-\beta_1).\]</span></p>
+<p><span class="math display">\[\begin{align*}
+\operatorname{var}(\hat\beta_0\mid\mathbf{x})
+&amp;=\operatorname{var}(\hat\beta_0-\beta_0\mid\mathbf{x})\\
+&amp;=\operatorname{var}(\bar e\mid\mathbf{x})+\bar x^2\operatorname{var}(\hat\beta_1\mid\mathbf{x})\\
+&amp;\quad-2\bar x\,\operatorname{cov}(\bar e,\hat\beta_1\mid\mathbf{x}).
+\end{align*}\]</span></p>
+<p>The first equality holds because <span class="math inline">\(\beta_0\)</span> is constant. The next two slides show why the covariance is zero.</p>
+<p><a href="#/sec-variance-link"><span class="button">Back to Exercise 11</span></a></p>
+</section>
+<section id="why-does-the-covariance-vanish" class="slide level2">
 <h2>Why Does the Covariance Vanish?</h2>
-<h3 id="as2-removes-the-cross-observation-terms-as6-gives-a-common-factor">AS2 removes the cross-observation terms; AS6 gives a common factor</h3>
-<p>Substitute <span class="math inline">\(\bar e=\frac1n\sum_{i=1}^{n}e_i\)</span> and the <a href="#/appendix-ex10-slope-expectation">slope-error identity</a>.</p>
+<h3 id="as2-removes-the-cross-observation-terms">AS2 removes the cross-observation terms</h3>
+<p>Since <span class="math inline">\(\beta_1\)</span> is constant, use the slope error in the covariance. Substitute <span class="math inline">\(\bar e=\frac1n\sum_{i=1}^{n}e_i\)</span> and <span class="math inline">\(\hat\beta_1-\beta_1=\frac{\sum_{i=1}^{n}(x_i-\bar x)e_i}{\sum_{i=1}^{n}(x_i-\bar x)^2}\)</span>.</p>
 <p><span class="math display">\[\begin{align*}
 \operatorname{cov}(\bar e,\hat\beta_1\mid\mathbf{x})
 &amp;=\frac{\sum_{i=1}^{n}\sum_{j=1}^{n}(x_j-\bar x)\operatorname{cov}(e_i,e_j\mid\mathbf{x})}{n\sum_{i=1}^{n}(x_i-\bar x)^2}\\
-&amp;\overset{\mathrm{AS2}}{=}\frac{\sum_{i=1}^{n}(x_i-\bar x)\operatorname{var}(e_i\mid\mathbf{x})}{n\sum_{i=1}^{n}(x_i-\bar x)^2}\\
+&amp;\overset{\mathrm{AS2}}{=}\frac{\sum_{i=1}^{n}(x_i-\bar x)\operatorname{var}(e_i\mid\mathbf{x})}{n\sum_{i=1}^{n}(x_i-\bar x)^2}.
+\end{align*}\]</span></p>
+<p><a href="#/sec-variance-link"><span class="button">Back to the variance expansion</span></a></p>
+</section>
+<section id="the-remaining-covariance-terms-cancel" class="slide level2">
+<h2>The Remaining Covariance Terms Cancel</h2>
+<h3 id="as6-gives-a-common-factor">AS6 gives a common factor</h3>
+<p><span class="math display">\[\begin{align*}
+\operatorname{cov}(\bar e,\hat\beta_1\mid\mathbf{x})
+&amp;=\frac{\sum_{i=1}^{n}(x_i-\bar x)\operatorname{var}(e_i\mid\mathbf{x})}{n\sum_{i=1}^{n}(x_i-\bar x)^2}\\
 &amp;\overset{\mathrm{AS6}}{=}\frac{\sigma^2\overbrace{\sum_{i=1}^{n}(x_i-\bar x)}^{0}}{n\sum_{i=1}^{n}(x_i-\bar x)^2}=0.
 \end{align*}\]</span></p>
 <p>The last step is algebra: deviations from the mean sum to zero.</p>
 <p><a href="#/sec-variance-link"><span class="button">Back to the variance expansion</span></a></p>
 </section>
-<section id="appendix-ex11-slope-variance" class="slide level2 smaller">
+<section id="appendix-ex11-slope-variance" class="slide level2">
 <h2>Derive the Slope Variance</h2>
 <h3 id="hold-the-denominator-fixed-and-expand-the-variance-of-the-numerator">Hold the denominator fixed and expand the variance of the numerator</h3>
+<p>Use <span class="math inline">\(\hat\beta_1-\beta_1=\frac{\sum_{i=1}^{n}(x_i-\bar x)e_i}{\sum_{i=1}^{n}(x_i-\bar x)^2}\)</span>.</p>
 <p><span class="math display">\[\begin{align*}
 \operatorname{var}(\hat\beta_1\mid\mathbf{x})
 &amp;=\operatorname{var}(\hat\beta_1-\beta_1\mid\mathbf{x})
 =\frac{\operatorname{var}\!\left(\sum_{i=1}^{n}(x_i-\bar x)e_i\mid\mathbf{x}\right)}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}\\
 &amp;=\frac{\sum_{i=1}^{n}\sum_{j=1}^{n}(x_i-\bar x)(x_j-\bar x)\operatorname{cov}(e_i,e_j\mid\mathbf{x})}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}\\
-&amp;\overset{\mathrm{AS2}}{=}\frac{\sum_{i=1}^{n}(x_i-\bar x)^2\operatorname{var}(e_i\mid\mathbf{x})}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}\\
+&amp;\overset{\mathrm{AS2}}{=}\frac{\sum_{i=1}^{n}(x_i-\bar x)^2\operatorname{var}(e_i\mid\mathbf{x})}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}.
+\end{align*}\]</span></p>
+<p><a href="#/ex11-slope-term"><span class="button">Back to the slope term</span></a></p>
+</section>
+<section id="as6-makes-the-error-variance-a-common-factor" class="slide level2">
+<h2>AS6 Makes the Error Variance a Common Factor</h2>
+<h3 id="take-sigma2-out-of-the-sum-then-cancel-one-copy-of-the-denominator">Take <span class="math inline">\(\sigma^2\)</span> out of the sum, then cancel one copy of the denominator</h3>
+<p><span class="math display">\[\begin{align*}
+\operatorname{var}(\hat\beta_1\mid\mathbf{x})
+&amp;=\frac{\sum_{i=1}^{n}(x_i-\bar x)^2\operatorname{var}(e_i\mid\mathbf{x})}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}\\
 &amp;\overset{\mathrm{AS6}}{=}\frac{\sigma^2\sum_{i=1}^{n}(x_i-\bar x)^2}{\left[\sum_{i=1}^{n}(x_i-\bar x)^2\right]^2}
 =\frac{\sigma^2}{\sum_{i=1}^{n}(x_i-\bar x)^2}.
 \end{align*}\]</span></p>
-<p>Without AS6, keep the error variances inside the sum: this is the <a href="https://slides.jigonzalez.com/MG205-T6_LOLR/#/the-true-variance-under-heteroskedasticity">Topic 6 formula</a> before rewriting it as a weighted average.</p>
-<p><a href="#/the-intercept-variance-formula"><span class="button">Back to the variance terms</span></a></p>
-</section>
-<section id="appendix-variance-proof" class="slide level2">
-<h2>Proving <span class="math inline">\(\operatorname{var}(e_i|x_i) = \sigma^2\)</span> Using Total Variance</h2>
-<h3 id="from-conditional-to-unconditional-variance">From Conditional to Unconditional Variance</h3>
-<h4 id="the-law-of-total-variance-states">The Law of Total Variance States</h4>
-<p><span class="math display">\[\operatorname{var}(e_i) = \mathbb{E}[\operatorname{var}(e_i|X_i)] + \operatorname{var}[\mathbb{E}[e_i|X_i]]\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h4 id="by-as4-zero-conditional-mean">By AS4 (Zero conditional mean)</h4>
-<p><span class="math display">\[\mathbb{E}[e_i|X_i] = 0\]</span> <span class="math display">\[\therefore\operatorname{var}[\mathbb{E}[e_i|X_i]] = \operatorname{var}[0] = 0\]</span></p>
-<h4 id="by-as5-homoskedasticity">By AS5 (Homoskedasticity)</h4>
-<p><span class="math display">\[\operatorname{var}(e_i|x_i) = \sigma^2 \text{ for all } x_i\]</span></p>
-</div><div class="column" style="width:50%;">
-<h4 id="substituting-into-total-variance">Substituting into total variance</h4>
-<p><span class="math display">\[\operatorname{var}(e_i) = \mathbb{E}[\sigma^2] + 0 = \sigma^2\]</span></p>
-<p><span class="bg">Therefore: <span class="math inline">\(\operatorname{var}(e_i|x_i) = \operatorname{var}(e_i) = \sigma^2\)</span> <span class="math inline">\(\blacksquare\)</span></span></p>
-<p><a href="#/sec-variance-link"><span class="button">Continue to Exercise 11</span></a></p>
-</div></div>
+<p>Without AS6, keep the error variances inside the sum, as in Topic 6.</p>
+<p><a href="#/ex11-slope-term"><span class="button">Back to the slope term</span></a></p>
 
 </section></section>
     </div>

@@ -2323,28 +2323,28 @@ José Ignacio González-Rojas
 <p>Here <span class="math inline">\(\operatorname{var}(x)=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2\)</span>.</p>
 <p>With heteroskedasticity, the first two factors stay the same. Only the error-variance factor changes.</p>
 </section>
-<section id="the-true-variance-under-heteroskedasticity" class="slide level2 emphasis-slide smaller">
+<section id="the-true-variance-under-heteroskedasticity" class="slide level2 emphasis-slide">
 <h2>The Exact Variance Under Heteroskedasticity</h2>
 <h3 id="replace-the-common-variance-with-a-weighted-average">Replace the common variance with a weighted average</h3>
 <p><span class="math display">\[\operatorname{var}(\hat{\beta}_1\mid\mathbf{x})\;=\;
 \frac{1}{n}\;\times\;\frac{1}{\operatorname{var}(x)}\;\times\;
 \overbrace{\sum_{i=1}^{n} w_i\,\sigma_i^2}^{\text{weighted average of error variances}}.\]</span></p>
+<p>See Topic 2, Exercise 11, for the derivations.</p>
+</section>
+<section id="what-goes-into-the-weighted-average" class="slide level2">
+<h2>What Goes Into the Weighted Average?</h2>
+<h3 id="observations-farther-from-the-mean-get-more-weight">Observations farther from the mean get more weight</h3>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h4 id="why-these-weights">Why these weights?</h4>
 <p><span class="math display">\[w_i=\frac{(x_i-\bar{x})^2}{\sum_{j=1}^{n}(x_j-\bar{x})^2}\]</span></p>
-<ul>
-<li>Weights sum to one: <span class="math inline">\(\sum_{i=1}^{n}w_i=1\)</span>.</li>
-</ul>
+<p>Weights sum to one: <span class="math inline">\(\sum_{i=1}^{n}w_i=1\)</span>.</p>
 </div><div class="column" style="width:50%;">
 <h4 id="what-are-we-averaging">What are we averaging?</h4>
-<ul>
-<li><span class="math inline">\(\sigma_i^2=\operatorname{var}(e_i\mid\mathbf{x})\)</span>: error variance at <span class="math inline">\(x_i\)</span>.</li>
-<li>If all <span class="math inline">\(\sigma_i^2=\sigma^2\)</span>, the average is <span class="math inline">\(\sigma^2\)</span>.</li>
-<li>These weights do not change the OLS fit.</li>
-</ul>
+<p><span class="math inline">\(\sigma_i^2=\operatorname{var}(e_i\mid\mathbf{x})\)</span>: error variance at <span class="math inline">\(x_i\)</span>.</p>
+<p>If all <span class="math inline">\(\sigma_i^2=\sigma^2\)</span>, the average is <span class="math inline">\(\sigma^2\)</span>.</p>
+<p>These weights do not change the OLS fit.</p>
 </div></div>
-<p>See <a href="https://slides.jigonzalez.com/MG205-T2_LRM/#/sec-variance-link">Topic 2, Exercise 11, for the derivations</a>.</p>
 </section>
 <section id="what-happens-if-we-use-wrong-formula" class="slide level2 alert-slide">
 <h2>What Happens If We Use Wrong Formula?</h2>
