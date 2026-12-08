@@ -2323,12 +2323,12 @@ José Ignacio González-Rojas
 <p>Here <span class="math inline">\(\operatorname{var}(x)=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})^2\)</span>.</p>
 <p>With heteroskedasticity, the first two factors stay the same. Only the error-variance factor changes.</p>
 </section>
-<section id="the-true-variance-under-heteroskedasticity" class="slide level2 emphasis-slide">
+<section id="the-true-variance-under-heteroskedasticity" class="slide level2 emphasis-slide smaller">
 <h2>The Exact Variance Under Heteroskedasticity</h2>
 <h3 id="replace-the-common-variance-with-a-weighted-average">Replace the common variance with a weighted average</h3>
 <p><span class="math display">\[\operatorname{var}(\hat{\beta}_1\mid\mathbf{x})\;=\;
 \frac{1}{n}\;\times\;\frac{1}{\operatorname{var}(x)}\;\times\;
-\underbrace{\sum_{i=1}^{n} w_i\,\sigma_i^2}_{\text{weighted average of error variances}}.\]</span></p>
+\overbrace{\sum_{i=1}^{n} w_i\,\sigma_i^2}^{\text{weighted average of error variances}}.\]</span></p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <h4 id="why-these-weights">Why these weights?</h4>
@@ -2344,6 +2344,7 @@ José Ignacio González-Rojas
 <li>These weights do not change the OLS fit.</li>
 </ul>
 </div></div>
+<p>See <a href="https://slides.jigonzalez.com/MG205-T2_LRM/#/sec-variance-link">Topic 2, Exercise 11, for the derivations</a>.</p>
 </section>
 <section id="what-happens-if-we-use-wrong-formula" class="slide level2 alert-slide">
 <h2>What Happens If We Use Wrong Formula?</h2>
